@@ -361,10 +361,7 @@ const AdminDashboard = ({ onLogout }) => {
     return match;
   });
 
-  // For user services view
-  const userServices = selectedUser
-    ? services.filter(s => String(s.userId) === String(selectedUser))
-    : [];
+
 
   // Admin profile state for settings
   useEffect(() => {
@@ -460,6 +457,7 @@ const AdminDashboard = ({ onLogout }) => {
   };
 
   // Cashflow export PDF handler
+  // eslint-disable-next-line no-unused-vars
   const handleExportCashflowPDF = () => {
     const doc = new jsPDF();
     doc.setFontSize(16);
@@ -1212,9 +1210,13 @@ const AdminDashboard = ({ onLogout }) => {
     );
   } else {
     // Dashboard tab: show all tables and stats, search on top right, all paginated
+    // eslint-disable-next-line no-unused-vars
     const filteredUsers = getFiltered(users, ['username', 'businessName', 'email', 'role']);
+    // eslint-disable-next-line no-unused-vars
     const filteredServices = getFiltered(services, ['name', 'category', 'userId']);
+    // eslint-disable-next-line no-unused-vars
     const filteredBookings = getFiltered(bookings, ['firstName', 'lastName', 'status']);
+    // eslint-disable-next-line no-unused-vars
     const filteredPayments = getFiltered(payments, ['firstName', 'lastName', 'paymentMethod']);
 
     content = (

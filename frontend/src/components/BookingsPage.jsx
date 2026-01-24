@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
-import { FiUser, FiCalendar, FiEye, FiPackage, FiDollarSign, FiTrendingUp, FiClock, FiCheckCircle, FiSettings } from 'react-icons/fi';
+import { FiUser, FiCalendar, FiEye, FiPackage, FiDollarSign, FiClock, FiCheckCircle, FiSettings } from 'react-icons/fi';
 import { MdDone, MdPending } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import Footer from './Footer';

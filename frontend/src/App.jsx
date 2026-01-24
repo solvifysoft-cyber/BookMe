@@ -509,7 +509,7 @@ const App = () => {
     };
     
     checkSession();
-  }, []);
+  }, [navigate]);
 
   // Auth handlers to pass to Home and Navbar
   const handleLoginClick = () => {

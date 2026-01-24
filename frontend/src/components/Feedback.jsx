@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiArrowLeft } from "react-icons/fi";
-import { API_BASE_URL } from '../config/apiConfig';
+
 import Swal from "sweetalert2";
 import logo from "../assets/LOGO-SERVICE.png";
 import Footer from "./Footer";
@@ -34,7 +34,7 @@ const Feedback = () => {
     };
 
     try {
-      const res = await fetch("${API_BASE_URL}/api/v1/feedback", {
+      const res = await fetch(`${process.env.REACT_APP_API_BASE_URL || 'http://localhost:3001'}/api/v1/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
