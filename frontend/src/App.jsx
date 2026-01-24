@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Routes, Route, useNavigate, Navigate } from 'react-router-dom';
+import { API_BASE_URL } from './config/apiConfig';
 import Navbar from './components/Navbar';
 import ServiceCategories from './components/ServiceCategories';
 import ServiceCard from './components/ServiceCard';
@@ -56,9 +57,9 @@ const Home = ({
       setLoading(true);
       try {
         const [servicesRes, usersRes, foodRes] = await Promise.all([
-          fetch('http://localhost:3000/api/v1/servises', { credentials: 'include' }),
-          fetch('http://localhost:3000/api/v1/user', { credentials: 'include' }),
-          fetch('http://localhost:3000/api/v1/food-delivery', { credentials: 'include' }),
+          fetch(`${API_BASE_URL}/api/v1/servises`, { credentials: 'include' }),
+          fetch(`${API_BASE_URL}/api/v1/user`, { credentials: 'include' }),
+          fetch(`${API_BASE_URL}/api/v1/food-delivery`, { credentials: 'include' }),
         ]);
         const servicesData = await servicesRes.json();
         const usersData = await usersRes.json();
@@ -80,7 +81,7 @@ const Home = ({
   useEffect(() => {
     const fetchAvailabilities = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/v1/availability', { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/api/v1/availability`, { credentials: 'include' });
         const all = await res.json();
         // Map: userId -> first normal (not unavailable, not emergency) availability
         const map = {};
@@ -458,7 +459,7 @@ const App = () => {
   useEffect(() => {
     const checkSession = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/v1/login/me', { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/api/v1/login/me`, { credentials: 'include' });
         const data = await res.json();
         
         if (data.userId) {
@@ -467,7 +468,7 @@ const App = () => {
           setIsAdmin(data.role === 'admin');
 
           // New: Fetch user info for service category
-            fetch('http://localhost:3000/api/v1/user/' + data.userId)
+            fetch(`${API_BASE_URL}/api/v1/user/` + data.userId)
               .then(r => r.json())
               .then(user => {
                 setUserServiceCategory(user.serviceCategory || '');
@@ -520,7 +521,7 @@ const App = () => {
   };
 
   const handleLogout = async () => {
-    await fetch('http://localhost:3000/api/v1/login/logout', {
+    await fetch(`${API_BASE_URL}/api/v1/login/logout`, {
       method: 'POST',
       credentials: 'include',
     });
@@ -707,7 +708,7 @@ const App = () => {
       if (loginMode) {
         // Login
         try {
-          const res = await fetch('http://localhost:3000/api/v1/login', {
+          const res = await fetch(`${API_BASE_URL}/api/v1/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(result.value),
@@ -739,7 +740,7 @@ if (data.user && (data.user.role === 'admin' || data.user.isAdmin)) {
             localStorage.setItem('userEmail', data.user.email || '');
             localStorage.setItem('userId', data.user.id.toString());
               // Fetch and persist user's service category so Navbar can use it immediately
-              fetch('http://localhost:3000/api/v1/user/' + data.user.id, { credentials: 'include' })
+              fetch(`${API_BASE_URL}/api/v1/user/` + data.user.id, { credentials: 'include' })
                 .then(r => r.json())
                 .then(user => {
                   const serviceCategory = user.serviceCategory || '';
@@ -763,7 +764,7 @@ if (data.user && (data.user.role === 'admin' || data.user.isAdmin)) {
         } else {
           // Register
           try {
-            const res = await fetch('http://localhost:3000/api/v1/user', {
+            const res = await fetch(`${API_BASE_URL}/api/v1/user`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(result.value),

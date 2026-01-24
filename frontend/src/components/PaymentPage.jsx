@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import { FaShoppingCart, FaUser, FaEnvelope, FaCalendarAlt, FaPhone, FaTrash, FaPlus, FaMinus } from 'react-icons/fa';
+import { API_BASE_URL } from '../config/apiConfig';
 import Swal from 'sweetalert2';
 import logo from '../assets/LOGO-SERVICE.png';
 import Footer from './Footer';
@@ -49,7 +50,7 @@ const validateEmail = (email) =>
 
 const checkFoodDeliveryAvailability = async (providerId, datetime) => {
   try {
-    const res = await fetch(`http://localhost:3000/api/v1/availability/user/${providerId}`, { credentials: 'include' });
+    const res = await fetch(`${API_BASE_URL}/api/v1/availability/user/${providerId}`, { credentials: 'include' });
     if (!res.ok) return { available: false, reason: 'Could not check provider availability.' };
     const availabilities = await res.json();
     if (!Array.isArray(availabilities) || availabilities.length === 0) {
@@ -260,7 +261,7 @@ const PaymentPage = () => {
 
         const updateStatus = async () => {
           try {
-            const res = await fetch(`http://localhost:3000/api/v1/payments/${paymentId}`);
+            const res = await fetch(`${API_BASE_URL}/api/v1/payments/${paymentId}`);
             const data = await res.json();
             if (data.status === 'paid' || data.status === 'done') {
               statusText = '<span style="color:#32CD32;">Payment successful! Thank you for your order.</span>';
@@ -413,7 +414,7 @@ const PaymentPage = () => {
     };
 
     try {
-      const res = await fetch('http://localhost:3000/api/v1/payments', {
+      const res = await fetch(`${API_BASE_URL}/api/v1/payments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -559,7 +560,7 @@ const PaymentPage = () => {
                           item.foodImage
                             ? (item.foodImage.startsWith('http')
                                 ? item.foodImage
-                                : `http://localhost:3000/uploads/${item.foodImage}`)
+                                : `${API_BASE_URL}/uploads/${item.foodImage}`)
                             : '/default-user-icon.png'
                         }
                         alt={item.name}

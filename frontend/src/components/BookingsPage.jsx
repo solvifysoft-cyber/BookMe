@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
 import { FiUser, FiCalendar, FiEye, FiPackage, FiDollarSign, FiTrendingUp, FiClock, FiCheckCircle, FiSettings } from 'react-icons/fi';
 import { MdDone, MdPending } from 'react-icons/md';
@@ -42,7 +43,7 @@ const BookingsPage = ({ isLoggedIn, email }) => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const meRes = await fetch('http://localhost:3000/api/v1/login/me', { credentials: 'include' });
+        const meRes = await fetch(`${API_BASE_URL}/api/v1/login/me`, { credentials: 'include' });
         const me = await meRes.json();
         setUserEmail(me.email || email || '');
         setUserId(me.userId || '');
@@ -74,13 +75,13 @@ const BookingsPage = ({ isLoggedIn, email }) => {
 
         // Fetch bookings for the user (try both userId and email for compatibility)
         let bookingsData = [];
-        let res = await fetch(`http://localhost:3000/api/v1/payments/user/${userId}`, { credentials: 'include' });
+        let res = await fetch(`${API_BASE_URL}/api/v1/payments/user/${userId}`, { credentials: 'include' });
         if (res.ok) {
           bookingsData = await res.json();
         }
         // If no bookings found, try by email (legacy support)
         if ((!Array.isArray(bookingsData) || bookingsData.length === 0) && userEmail) {
-          res = await fetch(`http://localhost:3000/api/v1/payments/user-email/${encodeURIComponent(userEmail)}`, { credentials: 'include' });
+          res = await fetch(`${API_BASE_URL}/api/v1/payments/user-email/${encodeURIComponent(userEmail)}`, { credentials: 'include' });
           if (res.ok) {
             bookingsData = await res.json();
           }
@@ -98,7 +99,7 @@ const BookingsPage = ({ isLoggedIn, email }) => {
 
         // Fetch services for this user (to check if provider)
         let servicesData = [];
-        const servicesRes = await fetch(`http://localhost:3000/api/v1/service/user/${userId}`, { credentials: 'include' });
+        const servicesRes = await fetch(`${API_BASE_URL}/api/v1/service/user/${userId}`, { credentials: 'include' });
         if (servicesRes.ok) {
           servicesData = await servicesRes.json();
         }

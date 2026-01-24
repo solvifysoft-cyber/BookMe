@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { FiArrowLeft, FiUser, FiPhone, FiMail, FiPackage } from 'react-icons/fi';
@@ -66,7 +67,7 @@ const BookingDetails = ({ isLoggedIn, email }) => {
   const handleMarkAsDone = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://localhost:3000/api/v1/payments/${booking.id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/payments/${booking.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'Done' }),

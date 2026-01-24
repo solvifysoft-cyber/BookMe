@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
 import Swal from 'sweetalert2';
 import Footer from './Footer';
@@ -66,7 +67,7 @@ const AddService = ({ isLoggedIn, email }) => {
       const data = new FormData();
       data.append('file', formData.images);
       try {
-        const res = await fetch('http://localhost:3000/api/v1/upload', {
+        const res = await fetch(`${API_BASE_URL}/api/v1/upload`, {
           method: 'POST',
           body: data,
         });
@@ -132,7 +133,7 @@ const AddService = ({ isLoggedIn, email }) => {
     };
 
     try {
-      const response = await fetch('http://localhost:3000/api/v1/servises', {
+      const response = await fetch(`${API_BASE_URL}/api/v1/servises`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

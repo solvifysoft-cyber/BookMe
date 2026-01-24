@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import ReactDOM from 'react-dom';
+import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
 import { FaCalendarDay, FaCalendarWeek, FaCalendarAlt, FaCalendar } from 'react-icons/fa';
 import Footer from './Footer';
@@ -53,7 +54,7 @@ const Finances = ({ isLoggedIn, email, serviceCategory }) => {
       try {
         let sessionUserId = userId;
         if (!sessionUserId) {
-          const meRes = await fetch('http://localhost:3000/api/v1/login/me', { credentials: 'include' });
+          const meRes = await fetch(`${API_BASE_URL}/api/v1/login/me`, { credentials: 'include' });
           const me = await meRes.json();
           sessionUserId = me.userId || '';
           setUserId(sessionUserId);
@@ -64,7 +65,7 @@ const Finances = ({ isLoggedIn, email, serviceCategory }) => {
           return;
         }
         // Fetch payments for this user, including join tables
-        const res = await fetch(`http://localhost:3000/api/v1/payments/user/${sessionUserId}`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/api/v1/payments/user/${sessionUserId}`, { credentials: 'include' });
         if (res.ok) {
           const data = await res.json();
           setPayments(Array.isArray(data) ? data : []);

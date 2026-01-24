@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../config/apiConfig';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { useNavigate } from 'react-router-dom';
@@ -47,7 +48,7 @@ const FoodDeliveryBookingsPage = ({ isLoggedIn, email }) => {
     // Fetch user info to get userId and business name
     const fetchUser = async () => {
       try {
-        const res = await fetch('http://localhost:3000/api/v1/login/me', { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/api/v1/login/me`, { credentials: 'include' });
         const me = await res.json();
         setUserId(me.userId || '');
         setUserInfo(me);
@@ -62,7 +63,7 @@ const FoodDeliveryBookingsPage = ({ isLoggedIn, email }) => {
   useEffect(() => {
     if (!userId) return;
     setLoading(true);
-    fetch(`http://localhost:3000/api/v1/payments/food-delivery/user/${userId}`, { credentials: 'include' })
+    fetch(`${API_BASE_URL}/api/v1/payments/food-delivery/user/${userId}`, { credentials: 'include' })
       .then(res => res.json())
       .then(data => {
         setBookings(Array.isArray(data) ? data : []);
@@ -267,7 +268,7 @@ const FoodDeliveryBookingsPage = ({ isLoggedIn, email }) => {
                                   src={
                                     food.foodImage.startsWith('http')
                                       ? food.foodImage
-                                      : `http://localhost:3000/uploads/${food.foodImage}`
+                                      : `${API_BASE_URL}/uploads/${food.foodImage}`
                                   }
                                   alt={food.name}
                                   className="w-12 h-12 object-cover rounded"

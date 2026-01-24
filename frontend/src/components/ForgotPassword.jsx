@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
+import { API_BASE_URL } from '../config/apiConfig';
 import logo from '../assets/LOGO-SERVICE.png';
 import Footer from './Footer';
 
@@ -19,7 +20,7 @@ const ForgotPassword = () => {
     setLoading(true);
     setMsg('');
     try {
-      const res = await fetch('http://localhost:3000/api/v1/password-reset/request', {
+      const res = await fetch(`${API_BASE_URL}/api/v1/password-reset/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -43,7 +44,7 @@ const ForgotPassword = () => {
     setLoading(true);
     setMsg('');
     try {
-      const res = await fetch('http://localhost:3000/api/v1/password-reset/verify', {
+      const res = await fetch(`${API_BASE_URL}/api/v1/password-reset/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, otp, newPassword }),
