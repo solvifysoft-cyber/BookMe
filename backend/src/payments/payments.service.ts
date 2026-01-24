@@ -233,6 +233,11 @@ export class PaymentsService {
         throw new BadRequestException('Invalid service ID provided.');
       userId = firstService.userId;
 
+      // Add this null check
+      if (!userId) {
+        throw new BadRequestException('Service provider not found.');
+      }
+
       // Check all services belong to same provider
       const services = await this.prisma.service.findMany({
         where: { id: { in: serviceItems.map((item) => item.id) } },
