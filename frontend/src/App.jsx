@@ -472,12 +472,6 @@ const App = () => {
               .then(r => r.json())
               .then(user => {
                 setUserServiceCategory(user.serviceCategory || '');
-                // Redirect after login based on serviceCategory
-                if (user.serviceCategory === 'FOOD_DELIVERY') {
-                  navigate('/food-delivery-bookings');
-                } else if (user.serviceCategory === 'MASSAGE') {
-                  navigate('/bookings');
-                }
               });
 
           // Update localStorage for consistency
@@ -509,7 +503,7 @@ const App = () => {
     };
     
     checkSession();
-  }, [navigate]);
+  }, []);
 
   // Auth handlers to pass to Home and Navbar
   const handleLoginClick = () => {
@@ -538,17 +532,18 @@ const App = () => {
 
   // Helper to return icon HTML for SweetAlert2
   const getInputIcon = (type) => {
+    const iconStyle = "position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#32CD32;display:flex;align-items:center;justify-content:center;pointer-events:none;";
     switch (type) {
       case 'email':
-        return `<span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#32CD32;"><svg width="18" height="18" fill="currentColor"><path d="M2 4a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 0v.01L8 8l4-3.99V4H4zm8 2.236L8 10 4 6.236V14h8V6.236z"/></svg></span>`;
+        return `<span style="${iconStyle}"><svg width="18" height="18" fill="currentColor"><path d="M2 4a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 0v.01L8 8l4-3.99V4H4zm8 2.236L8 10 4 6.236V14h8V6.236z"/></svg></span>`;
       case 'lock':
-        return `<span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#32CD32;"><svg width="18" height="18" fill="currentColor"><rect x="4" y="8" width="10" height="6" rx="2"/><path d="M7 8V6a2 2 0 114 0v2"/></svg></span>`;
+        return `<span style="${iconStyle}"><svg width="18" height="18" fill="currentColor"><rect x="4" y="8" width="10" height="6" rx="2"/><path d="M7 8V6a2 2 0 114 0v2"/></svg></span>`;
       case 'user':
-        return `<span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#32CD32;"><svg width="18" height="18" fill="currentColor"><circle cx="9" cy="6" r="4"/><path d="M2 16c0-2.21 3.58-4 8-4s8 1.79 8 4"/></svg></span>`;
+        return `<span style="${iconStyle}"><svg width="18" height="18" fill="currentColor"><circle cx="9" cy="6" r="4"/><path d="M2 16c0-2.21 3.58-4 8-4s8 1.79 8 4"/></svg></span>`;
       case 'business':
-        return `<span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#32CD32;"><svg width="18" height="18" fill="currentColor"><rect x="2" y="7" width="14" height="9" rx="2"/><path d="M6 7V5a3 3 0 016 0v2"/></svg></span>`;
+        return `<span style="${iconStyle}"><svg width="18" height="18" fill="currentColor"><rect x="2" y="7" width="14" height="9" rx="2"/><path d="M6 7V5a3 3 0 016 0v2"/></svg></span>`;
       case 'phone':
-        return `<span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#32CD32;"><svg width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg></span>`;
+        return `<span style="${iconStyle}"><svg width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 22 2 13.93 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg></span>`;
       default:
         return '';
     }
@@ -561,67 +556,72 @@ const App = () => {
       html: `
       <button id="swal-close-btn" style="
         position:absolute;
-        top:10px;
-        right:10px;
+        top:12px;
+        right:12px;
         background:none;
         border:none;
         color:#fff;
-        font-size:1.5em;
+        font-size:1.8em;
         cursor:pointer;
         z-index:10;
+        width:40px;
+        height:40px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        opacity:0.8;
+        transition:opacity 0.2s;
       " aria-label="Close">&times;</button>
       ${
         loginMode
           ? `
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('email')}
-          <input type="email" id="swal-login-email" class="swal2-input" placeholder="Email" autocomplete="username" style="padding-left:36px;" />
+          <input type="email" id="swal-login-email" class="swal2-input" placeholder="Email" autocomplete="username" style="padding-left:40px;" />
         </div>
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('lock')}
-          <input type="password" id="swal-login-password" class="swal2-input" placeholder="Password" autocomplete="current-password" style="padding-left:36px;" />
+          <input type="password" id="swal-login-password" class="swal2-input" placeholder="Password" autocomplete="current-password" style="padding-left:40px;" />
         </div>
         <div id="custom-extra-links"></div>
       `
           : `
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('user')}
-          <input type="text" id="swal-join-username" class="swal2-input" placeholder="Username" style="padding-left:36px;" />
+          <input type="text" id="swal-join-username" class="swal2-input" placeholder="Username" style="padding-left:40px;" />
         </div>  
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('business')}
-          <input type="text" id="swal-join-businessName" class="swal2-input" placeholder="Business Name (optional)" style="padding-left:36px;" />
+          <input type="text" id="swal-join-businessName" class="swal2-input" placeholder="Business Name (optional)" style="padding-left:40px;" />
         </div>
-        <!-- SERVICE CATEGORY SELECTION: NOW APPEARS HERE -->
-        <div style="margin:18px 0 18px 0; padding:0; text-align:center;">
-          <label style="color:#32CD32; font-size:1.12em; font-weight:bold; display:block; margin-bottom:10px; letter-spacing:0.5px;">Select Service Category</label>
-          <div class="swal2-service-category-flex" style="display:flex;flex-direction:row;justify-content:center;align-items:center;gap:32px;">
-            <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;font-size:1.1em;">
-              <input type="radio" name="swal-join-serviceCategory" value="MASSAGE" style="width:20px;height:20px;accent-color:#32CD32;outline:2px solid #32CD32;box-shadow:0 0 0 3px #1A1A1A;" />
+        <div style="margin:1.2rem 0; padding:0.8rem 0; text-align:center;">
+          <label style="color:#32CD32; font-size:1.1em; font-weight:700; display:block; margin-bottom:12px; letter-spacing:0.3px;">Select Service Category</label>
+          <div class="swal2-service-category-flex">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;font-size:0.95em;color:white;">
+              <input type="radio" name="swal-join-serviceCategory" value="MASSAGE" style="width:18px;height:18px;accent-color:#32CD32;cursor:pointer;" />
               <span style="color:white;">Massage</span>
             </label>
-            <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;font-size:1.1em;">
-              <input type="radio" name="swal-join-serviceCategory" value="FOOD_DELIVERY" style="width:20px;height:20px;accent-color:#32CD32;outline:2px solid #32CD32;box-shadow:0 0 0 3px #1A1A1A;" />
+            <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;font-size:0.95em;color:white;">
+              <input type="radio" name="swal-join-serviceCategory" value="FOOD_DELIVERY" style="width:18px;height:18px;accent-color:#32CD32;cursor:pointer;" />
               <span style="color:white;">Food Delivery</span>
             </label>
           </div>
         </div>
-        <!-- END SERVICE CATEGORY SELECTION -->
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('email')}
-          <input type="email" id="swal-join-email" class="swal2-input" placeholder="Email" autocomplete="username" style="padding-left:36px;" />
+          <input type="email" id="swal-join-email" class="swal2-input" placeholder="Email" autocomplete="username" style="padding-left:40px;" />
         </div>
-        <div style="position:relative;">
+        <div style="position:relative;margin-bottom:0.2rem;">
           ${getInputIcon('phone')}
-          <input type="tel" id="swal-join-phone" class="swal2-input" placeholder="Phone" style="padding-left:36px;" />
+          <input type="tel" id="swal-join-phone" class="swal2-input" placeholder="Phone" style="padding-left:40px;" />
+        </div>
+        <div style="position:relative;margin-bottom:0.2rem;">
+          ${getInputIcon('lock')}
+          <input type="password" id="swal-join-password" class="swal2-input" placeholder="Password" autocomplete="new-password" style="padding-left:40px;" />
         </div>
         <div style="position:relative;">
           ${getInputIcon('lock')}
-          <input type="password" id="swal-join-password" class="swal2-input" placeholder="Password" autocomplete="new-password" style="padding-left:36px;" />
-        </div>
-        <div style="position:relative;">
-          ${getInputIcon('lock')}
-          <input type="password" id="swal-join-confirmPassword" class="swal2-input" placeholder="Confirm Password" autocomplete="new-password" style="padding-left:36px;" />
+          <input type="password" id="swal-join-confirmPassword" class="swal2-input" placeholder="Confirm Password" autocomplete="new-password" style="padding-left:40px;" />
         </div>
       `
       }
@@ -633,6 +633,10 @@ const App = () => {
     confirmButtonText: loginMode ? 'Login' : 'Register',
     cancelButtonColor: '#232323',
     confirmButtonColor: '#32CD32',
+    allowOutsideClick: false,
+    allowEscapeKey: true,
+    allowOutsideClick: false,
+    allowEscapeKey: true,
     didOpen: () => {
       // Add close icon handler
       document.getElementById('swal-close-btn')?.addEventListener('click', () => {
@@ -644,10 +648,10 @@ const App = () => {
         const extra = document.createElement('div');
         extra.className = 'flex flex-col items-center mt-4';
         extra.innerHTML = `
-          <button type="button" id="swal-forgot-password" class="text-[#32CD32] underline mb-2" style="background:none;border:none;cursor:pointer;">Forgot password?</button>
-          <span>
+          <button type="button" id="swal-forgot-password" class="text-[#32CD32] underline mb-2 text-sm md:text-base" style="background:none;border:none;cursor:pointer;padding:6px 0;">Forgot password?</button>
+          <span style="font-size:0.9rem;text-align:center;">
             New to Book Me? 
-            <button type="button" id="swal-join-now" class="text-[#32CD32] underline" style="background:none;border:none;cursor:pointer;">Join Now</button>
+            <button type="button" id="swal-join-now" class="text-[#32CD32] underline" style="background:none;border:none;cursor:pointer;padding:0 4px;">Join Now</button>
           </span>
         `;
         const target = document.getElementById('custom-extra-links');
